@@ -3,6 +3,11 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+api-key
+config/llm-settings.json
+.env
+.env.*
+!.env.example
 
 ### IntelliJ IDEA ###
 .idea/
