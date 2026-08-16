@@ -328,6 +328,8 @@ ai-agent-learing/
     07-flagship-agent/
 ```
 
+**注释约定（Week 2 起）**：`modules/` 下 Java 公共类/方法使用中文 Javadoc；细则见 `.cursor/rules/chinese-comments.mdc`。
+
 每周结束在 `doc/notes/wXX-*.md` 写三件事：
 
 1. 本周做成了什么  

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "t01",
+    "text": "订单被重复扣款了两次，请尽快退回多扣的钱。",
+    "expectedCategory": "BILLING"
+  },
+  {
+    "id": "t02",
+    "text": "App 打开后白屏，无法进入首页。",
+    "expectedCategory": "BUG"
+  }
+]
