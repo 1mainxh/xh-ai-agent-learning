@@ -1,0 +1,102 @@
+[
+  {
+    "id": "t01",
+    "text": "订单被重复扣款了两次，请尽快退回多扣的钱。",
+    "expectedCategory": "BILLING"
+  },
+  {
+    "id": "t02",
+    "text": "App 打开后白屏，无法进入首页。",
+    "expectedCategory": "BUG"
+  },
+  {
+    "id": "t03",
+    "text": "希望增加夜间模式开关。",
+    "expectedCategory": "FEATURE"
+  },
+  {
+    "id": "t04",
+    "text": "忘记密码后收不到重置邮件。",
+    "expectedCategory": "ACCOUNT"
+  },
+  {
+    "id": "t05",
+    "text": "发票抬头能否改成公司全称？",
+    "expectedCategory": "BILLING"
+  },
+  {
+    "id": "t06",
+    "text": "点击提交按钮没有任何反应。",
+    "expectedCategory": "BUG"
+  },
+  {
+    "id": "t07",
+    "text": "想要支持批量导入员工信息。",
+    "expectedCategory": "FEATURE"
+  },
+  {
+    "id": "t08",
+    "text": "账号被莫名锁定，无法登录。",
+    "expectedCategory": "ACCOUNT"
+  },
+  {
+    "id": "t09",
+    "text": "会员续费失败，提示支付渠道异常。",
+    "expectedCategory": "BILLING"
+  },
+  {
+    "id": "t10",
+    "text": "搜索结果排序错乱，最新内容排在最后。",
+    "expectedCategory": "BUG"
+  },
+  {
+    "id": "t11",
+    "text": "能否提供 API 访问审计日志？",
+    "expectedCategory": "FEATURE"
+  },
+  {
+    "id": "t12",
+    "text": "手机号换绑后旧号仍能登录。",
+    "expectedCategory": "ACCOUNT"
+  },
+  {
+    "id": "t13",
+    "text": "退款到账时间超过承诺的 7 天。",
+    "expectedCategory": "BILLING"
+  },
+  {
+    "id": "t14",
+    "text": "上传图片时偶发 500 错误。",
+    "expectedCategory": "BUG"
+  },
+  {
+    "id": "t15",
+    "text": "希望报表支持按周汇总。",
+    "expectedCategory": "FEATURE"
+  },
+  {
+    "id": "t16",
+    "text": "企业认证材料提交后一直审核中。",
+    "expectedCategory": "ACCOUNT"
+  },
+  {
+    "id": "t17",
+    "text": "咨询一下你们客服工作时间。",
+    "expectedCategory": "OTHER"
+  },
+  {
+    "id": "t18",
+    "text": "优惠券核销后金额不对。",
+    "expectedCategory": "BILLING"
+  },
+  {
+    "id": "t19",
+    "text": "消息推送延迟大概半小时。",
+    "expectedCategory": "BUG"
+  },
+  {
+    "id": "t20",
+    "text": "想加一个自定义仪表盘布局。",
+    "expectedCategory": "FEATURE"
+  }
+]
