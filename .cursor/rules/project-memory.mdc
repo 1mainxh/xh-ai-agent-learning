@@ -1,0 +1,27 @@
+---
+description: 项目进度与 Week4 前置上下文（学习仓库记忆）
+alwaysApply: true
+---
+
+# ai-agent-learing 项目记忆
+
+完整记忆见 `doc/memory/PROJECT_MEMORY.md`。以下为压缩版。
+
+## 进度
+
+- Week 1 ✅ `modules/01-hello-llm`：OpenAI 兼容 sync/stream，Fastjson2，`config/llm-settings.json`
+- Week 2 ✅ `modules/02-structured-output`：结构化 JSON + schema 校验 + 重试 + 温度评测
+- Week 3 ✅ `modules/03-mini-agent-loop` — 手写伪 Agent 循环（无框架）
+- 下一步：Week 4 Spring AI 入门（Chat + Tool Calling）
+
+## 硬约定
+
+- Java 主线；模块化 Maven；新模块中文 Javadoc（见 `chinese-comments.mdc`）
+- 复用 W1 客户端与配置；W2/W3 模式：结构化输出契约 + 本地校验
+- 构建：`mvn -s .mvn/local-settings.xml ...`；跨模块先 `install` 再 `exec:java`
+
+## Week 3 要点（已完成）
+
+- 动作：`tool_call` / `final` JSON
+- 工具：`now` / `calc` / `read_doc`
+- 护栏：`maxSteps`、工具白名单、解析重试

@@ -15,6 +15,7 @@
     <modules>
         <module>modules/01-hello-llm</module>
         <module>modules/02-structured-output</module>
+        <module>modules/03-mini-agent-loop</module>
     </modules>
 
     <properties>
