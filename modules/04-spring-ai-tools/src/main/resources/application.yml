@@ -1,0 +1,17 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: 04-spring-ai-tools
+  ai:
+    openai:
+      # api-key / base-url / chat.options.model 由 LlmSettingsEnvironmentListener 注入
+      chat:
+        options:
+          temperature: 0.2
+
+logging:
+  level:
+    com.zfjbkc.springai: INFO
+    org.springframework.ai: INFO
