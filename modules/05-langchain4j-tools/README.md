@@ -15,13 +15,13 @@ LangChain4j **AiServices** + `@Tool` 复刻 Week4 Chat + Tools，无 Spring Boot
 mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am test
 
 # 交互演示（需 config/llm-settings.json）
-mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am exec:java
+mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools exec:java
 ```
 
 自定义问题：
 
 ```bash
-mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am exec:java -Dexec.args='现在几点？'
+mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools exec:java -Dexec.args='现在几点？'
 ```
 
 观察控制台是否出现 `[tool-call] getCurrentDateTime` / `[tool-call] readDoc`。
