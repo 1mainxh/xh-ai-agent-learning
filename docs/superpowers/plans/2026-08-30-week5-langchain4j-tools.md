@@ -494,38 +494,13 @@ public final class LangChain4jToolsApp {
 
 - [ ] **Step 4: 写 `README.md`**
 
-```markdown
-# 05-langchain4j-tools（Week 5）
+内容要点（完整文件写入模块根）：
 
-用 LangChain4j `AiServices` + `@Tool` 复刻 Week4 最小能力（Chat + 时间/读文档），**无 Spring Boot**。
-
-## 运行
-
-先确保仓库根有 `config/llm-settings.json`，再：
-
-```bash
-mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am test
-mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am exec:java
-```
-
-自定义问题：
-
-```bash
-mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am exec:java \
-  -Dexec.args='现在几点？'
-```
-
-## 对照
-
-| | Week4 Spring AI | Week5 LangChain4j |
-|--|-----------------|-------------------|
-| 入口 | Boot `:8084/api/chat` | `main` + `exec:java` |
-| 高层 API | `ChatClient` | `AiServices` / `Assistant` |
-| 工具 | `@Tool` + `defaultTools` | `@Tool` + `.tools(...)` |
-
-对比笔记见 `doc/notes/w05-spring-ai-vs-langchain4j.md`。
-```
-
+- 标题与一句话：AiServices + `@Tool` 复刻 W4，无 Boot
+- 运行命令：`mvn -s .mvn/local-settings.xml -pl modules/05-langchain4j-tools -am test` 与 `... exec:java`
+- 自定义问题：`-Dexec.args='现在几点？'`
+- 对照表：W4 `ChatClient`/`:8084` vs W5 `AiServices`/`exec:java`
+- 指向 `doc/notes/w05-spring-ai-vs-langchain4j.md`
 - [ ] **Step 5: 编译（单测仍应通过）**
 
 Run:
