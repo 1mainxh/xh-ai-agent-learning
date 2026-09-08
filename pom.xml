@@ -19,6 +19,7 @@
         <module>modules/04-spring-ai-tools</module>
         <module>modules/05-langchain4j-tools</module>
         <module>modules/06-session-memory</module>
+        <module>modules/07-observability</module>
     </modules>
 
     <properties>
