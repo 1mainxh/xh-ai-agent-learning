@@ -7,7 +7,7 @@
 | 类型 | 机制 | 本仓库实现 | 适用 |
 |------|------|------------|------|
 | **短记忆** | 滑动窗口，保留最近 N 条消息 | `MessageWindowChatMemory`，`maxMessages=20` | 多轮追问、上下文连贯 |
-| **长记忆** | 摘要压缩 / Redis / DB 持久化 | 本周未做 | 跨会话、超长对话、重启不丢 |
+| **长记忆** | 摘要压缩 / Redis / DB 持久化 | 已做 **持久化 Repository**（file/jdbc 可切换）；摘要压缩仍未做 | 跨会话、超长对话、重启不丢 |
 
 短记忆实现简单、延迟低，但窗口外信息会被丢弃；长记忆可跨进程/跨天保留，但引入存储成本、摘要失真与一致性维护。
 
@@ -19,7 +19,65 @@
 | 理论上可撑更长对话 | 摘要可能丢细节或产生幻觉 |
 | | 需定义触发时机（条数/ token 阈值）与合并策略 |
 
-Week 6 优先验证 **session 隔离 + 窗口内多轮引用**；摘要与外部存储留给后续迭代，避免变量干扰验收。
+Week 6 优先验证 **session 隔离 + 窗口内多轮引用**；摘要压缩留给后续迭代。持久化 Repository（file/jdbc）已落地，重启后同 `sessionId` 可恢复窗口内历史。
+
+## 持久化扩展（C / A 两套 Repository）
+
+在保留 `MessageWindowChatMemory`（窗口 20）与 `/api/chat` 契约的前提下，仅 **Repository 层**可切换：
+
+```text
+ChatController (不变)
+  → ChatClient + MessageChatMemoryAdvisor (不变)
+    → MessageWindowChatMemory (maxMessages=20)
+      → ChatMemoryRepository  ← 配置切换
+           ├─ C: FileJsonChatMemoryRepository
+           └─ A: JdbcChatMemoryRepository (H2 文件库)
+```
+
+### C vs A 对照
+
+| 维度 | C — File JSON | A — JDBC (H2) |
+|------|---------------|---------------|
+| 实现类 | `FileJsonChatMemoryRepository` | 官方 `JdbcChatMemoryRepository` |
+| 存储形态 | `{directory}/{conversationId}.json` | 表 `SPRING_AI_CHAT_MEMORY` |
+| 默认目录/库 | `data/session-memory/` | `data/session-memory-h2/`（H2 file URL） |
+| 依赖 | 无额外 DB 依赖 | `spring-boot-starter-jdbc` + H2 runtime |
+| sessionId 约束 | 文件名 sanitize（`[a-zA-Z0-9._-]+`） | DB 列 `conversation_id VARCHAR(36)` |
+| 切换键 | `session.memory.store=file`（默认） | `session.memory.store=jdbc` |
+
+### 配置键
+
+```yaml
+session:
+  memory:
+    store: file          # file | jdbc
+    file:
+      directory: data/session-memory
+    jdbc:
+      url: jdbc:h2:file:./data/session-memory-h2/mem;DB_CLOSE_DELAY=-1;AUTO_SERVER=FALSE
+      username: sa
+      password: ""
+```
+
+- **切换方式**：改 yml、环境变量或 `--session.memory.store=jdbc`；**无需改 Controller / Advisor / Tools 等业务 Java**。
+- **装配**：`ChatMemoryStoreConfig` 用 `@ConditionalOnProperty`，同一时刻只有一个 `ChatMemoryRepository` Bean。
+- **DataSource 隔离**：H2 在 classpath 会触发嵌入式 DataSource 自动配置 → 启动类 exclude `DataSourceAutoConfiguration` 与 `JdbcChatMemoryRepositoryAutoConfiguration`；仅 jdbc 模式在 `JdbcStoreConfiguration` 手建 DataSource。
+
+### 与短记忆窗口的关系
+
+| 层 | 职责 |
+|----|------|
+| **Repository**（file/jdbc） | 跨进程持久化：重启后仍可读回该 `sessionId` 的历史消息 |
+| **MessageWindowChatMemory** | 运行时短记忆：LLM 上下文只保留最近 **20 条**；持久化层可能存更多，但窗口会裁剪后再喂模型 |
+
+持久化 ≠ 长记忆摘要：本周只是把窗口内的消息落盘/落库，未做 token 超阈后的摘要压缩。
+
+### Spring AI 1.0.1 + H2 的学习笔记
+
+1. **无 H2 dialect**：1.0.1 没有 `schema-h2.sql` / H2 dialect；jdbc 模式使用 `HsqldbChatMemoryRepositoryDialect` + 官方 `schema-hsqldb.sql` 对 H2 驱动建表（H2 兼容 `LONGVARCHAR`）。
+2. **预期 WARN**：builder 探测 H2 URL 可能报 dialect 不匹配——显式指定 HSQL 方言后行为正确。
+3. **`initialize-schema` 无效**：yml 中 `spring.ai.chat.memory.repository.jdbc.initialize-schema: embedded` 因自动配置被 exclude 而不生效；建表由 `JdbcStoreConfiguration.initializeH2Schema()` 执行。
+4. **`conversation_id VARCHAR(36)`**：JDBC schema 限制会话 ID 长度；file 模式不受 SQL 列长约束（但仍受文件名 sanitize 规则限制）。
 
 ## sessionId 与 `CONVERSATION_ID` 隔离
 
