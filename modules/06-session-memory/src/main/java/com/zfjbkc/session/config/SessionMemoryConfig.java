@@ -4,7 +4,6 @@ import com.zfjbkc.session.tool.DemoTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
-import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,19 +12,11 @@ import java.nio.file.Path;
 
 /**
  * Week 6 Spring AI 装配：ChatClient 默认挂上会话记忆与演示工具。
+ *
+ * <p>{@link ChatMemory} 由 {@code ChatMemoryStoreConfig} 按存储后端提供，此处只接线 Advisor。
  */
 @Configuration
 public class SessionMemoryConfig {
-
-    /**
-     * 进程内滑动窗口记忆，按 conversationId（即 sessionId）隔离。
-     *
-     * @return 最多保留 20 条消息的 ChatMemory
-     */
-    @Bean
-    ChatMemory chatMemory() {
-        return MessageWindowChatMemory.builder().maxMessages(20).build();
-    }
 
     /**
      * 把 ChatMemory 接到 ChatClient 调用链上。

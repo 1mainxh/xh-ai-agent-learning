@@ -9,6 +9,21 @@ spring:
       chat:
         options:
           temperature: 0.2
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: embedded
+
+session:
+  memory:
+    store: file
+    file:
+      directory: data/session-memory
+    jdbc:
+      url: jdbc:h2:file:./data/session-memory-h2/mem;DB_CLOSE_DELAY=-1;AUTO_SERVER=FALSE
+      username: sa
+      password: ""
 
 logging:
   level:
