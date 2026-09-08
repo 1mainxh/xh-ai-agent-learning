@@ -1,0 +1,16 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: 06-session-memory
+  ai:
+    openai:
+      chat:
+        options:
+          temperature: 0.2
+
+logging:
+  level:
+    com.zfjbkc.session: INFO
+    org.springframework.ai: INFO
