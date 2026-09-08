@@ -1,5 +1,5 @@
 ---
-description: 项目进度与 Week7 前置上下文（学习仓库记忆）
+description: 项目进度与 Week8 前置上下文（学习仓库记忆）
 alwaysApply: true
 ---
 
@@ -13,7 +13,8 @@ alwaysApply: true
 - Week 4 ✅ `04-spring-ai-tools`：Boot 3.4 + Spring AI 1.0.1，`ChatClient` + `@Tool`，`:8084/api/chat`
 - Week 5 ✅ `05-langchain4j-tools`：LangChain4j 1.19.0，`AiServices` + `@Tool`，`exec:java`；笔记 `w05-spring-ai-vs-langchain4j.md`
 - Week 6 ✅ `06-session-memory`：`MessageWindowChatMemory` + Advisor，`:8086/api/chat` + `sessionId`；笔记 `w06-session-memory.md`
-- 下一步：Week 7 可观测与失败处理
+- Week 7 ✅ `07-observability`：traceId + 日志脱敏 + 指标 + 降级 + 超时 + 教学熔断，`:8087/api/chat`；笔记 `w07-observability-drill.md`
+- 下一步：Week 8 RAG 基础（切分与向量化）
 
 ## 硬约定
 
@@ -21,7 +22,7 @@ alwaysApply: true
 - 配置：`config/llm-settings.json`；`.mvn/local-settings.xml`
 - 跨模块先 `install` 再运行
 
-## Week 7 边界
+## Week 8 边界
 
-- 做：日志脱敏、traceId、超时/熔断/降级、基础指标与故障演练清单
-- 不做：RAG、摘要长记忆、Spring AI 2.0 升级
+- 做：文本切分、Embedding、向量检索、最小 RAG 注入 ChatClient
+- 不做：Hybrid/Rerank、摘要长记忆、Spring AI 2.0 升级；不改 W6 源码
