@@ -39,3 +39,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Session memory persistence ###
+data/session-memory/
+data/session-memory-h2/
