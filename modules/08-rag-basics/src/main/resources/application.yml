@@ -1,0 +1,32 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: 08-rag-basics
+  ai:
+    openai:
+      chat:
+        options:
+          temperature: 0.2
+      # Chat 走 llm-settings；Embedding 由 RagConfig @Primary Bean 覆盖，避免误用 DeepSeek base-url
+
+rag:
+  docs-path: doc
+  vector-store-file: data/rag-vector-store.json
+  ingest-on-startup: false
+  top-k: 4
+  similarity-threshold: 0.0
+  chunk-size: 800
+  # TokenTextSplitter 无 overlap 参数；保留配置项便于笔记对照「窗口重叠」概念
+  chunk-overlap: 100
+  embedding:
+    base-url: ${RAG_EMBEDDING_BASE_URL:}
+    api-key: ${RAG_EMBEDDING_API_KEY:}
+    model: ${RAG_EMBEDDING_MODEL:text-embedding-3-small}
+    dimensions: 64
+
+logging:
+  level:
+    com.zfjbkc.rag: INFO
+    org.springframework.ai: INFO

@@ -43,3 +43,5 @@ build/
 ### Session memory persistence ###
 data/session-memory/
 data/session-memory-h2/
+data/rag-vector-store.json
+data/rag-vector-store/

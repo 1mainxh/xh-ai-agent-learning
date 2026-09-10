@@ -1,8 +1,3 @@
----
-description: 项目进度与 Week8 前置上下文（学习仓库记忆）
-alwaysApply: true
----
-
 # ai-agent-learing 项目记忆
 
 完整记忆见 `doc/memory/PROJECT_MEMORY.md`。以下为压缩版。
@@ -14,7 +9,8 @@ alwaysApply: true
 - Week 5 ✅ `05-langchain4j-tools`：LangChain4j 1.19.0，`AiServices` + `@Tool`，`exec:java`；笔记 `w05-spring-ai-vs-langchain4j.md`
 - Week 6 ✅ `06-session-memory`：`MessageWindowChatMemory` + Advisor，`:8086/api/chat` + `sessionId`；笔记 `w06-session-memory.md`
 - Week 7 ✅ `07-observability`：traceId + 日志脱敏 + 指标 + 降级 + 超时 + 教学熔断，`:8087/api/chat`；笔记 `w07-observability-drill.md`
-- 下一步：Week 8 RAG 基础（切分与向量化）
+- Week 8 ✅ `08-rag-basics`：切分 + Embedding + SimpleVectorStore + 检索/RAG Chat，`:8088`；笔记 `w08-rag-basics.md`
+- 下一步：Week 9 RAG 进阶（Hybrid / Rerank / 评测）
 
 ## 硬约定
 
@@ -22,7 +18,13 @@ alwaysApply: true
 - 配置：`config/llm-settings.json`；`.mvn/local-settings.xml`
 - 跨模块先 `install` 再运行
 
-## Week 8 边界
+## Week 8 边界（已完成）
 
 - 做：文本切分、Embedding、向量检索、最小 RAG 注入 ChatClient
 - 不做：Hybrid/Rerank、摘要长记忆、Spring AI 2.0 升级；不改 W6 源码
+- Chat 与 Embedding 配置拆分（DeepSeek 无 embeddings）
+
+## Week 9 边界
+
+- 做：Hybrid、Rerank、引用标注、扩大评测集、错误召回分析
+- 不做：生产向量库运维、完整 Tool 拼装（W10）；尽量复用 `08-rag-basics` 基线

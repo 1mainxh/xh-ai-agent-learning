@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "query": "Week 8 模块端口是多少？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q2",
+      "query": "SimpleVectorStore 存在哪里？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q3",
+      "query": "为什么 Embedding 不能只用 DeepSeek？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q4",
+      "query": "入库接口路径是什么？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q5",
+      "query": "QuestionAnswerAdvisor 做什么？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q6",
+      "query": "TokenTextSplitter 的作用？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q7",
+      "query": "本周非目标有哪些？",
+      "expectSourceContains": "w08-rag-basics"
+    },
+    {
+      "id": "q8",
+      "query": "如何配置独立 Embedding？",
+      "expectSourceContains": "w08-rag-basics"
+    }
+  ]
+}
