@@ -45,3 +45,5 @@ data/session-memory/
 data/session-memory-h2/
 data/rag-vector-store.json
 data/rag-vector-store/
+data/rag-quality-vector-store.json
+data/rag-quality-vector-store/

@@ -1,0 +1,38 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: 09-rag-quality
+  ai:
+    openai:
+      chat:
+        options:
+          temperature: 0.2
+
+rag:
+  docs-path: doc
+  vector-store-file: data/rag-quality-vector-store.json
+  ingest-on-startup: false
+  top-k: 4
+  similarity-threshold: 0.0
+  chunk-size: 800
+  refuse-score-threshold: 0.15
+  hybrid:
+    vector-top-n: 12
+    keyword-top-n: 12
+    rrf-k: 60
+  rerank:
+    alpha: 0.6
+    beta: 0.4
+    candidate-multiplier: 3
+  embedding:
+    base-url: ${RAG_EMBEDDING_BASE_URL:}
+    api-key: ${RAG_EMBEDDING_API_KEY:}
+    model: ${RAG_EMBEDDING_MODEL:text-embedding-3-small}
+    dimensions: 64
+
+logging:
+  level:
+    com.zfjbkc.ragq: INFO
+    org.springframework.ai: INFO

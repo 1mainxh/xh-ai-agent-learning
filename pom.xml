@@ -21,6 +21,7 @@
         <module>modules/06-session-memory</module>
         <module>modules/07-observability</module>
         <module>modules/08-rag-basics</module>
+        <module>modules/09-rag-quality</module>
     </modules>
 
     <properties>

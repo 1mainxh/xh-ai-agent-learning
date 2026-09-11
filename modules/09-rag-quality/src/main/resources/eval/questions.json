@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {"id": "q1", "query": "Week 8 模块端口是多少？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q2", "query": "SimpleVectorStore 落盘路径？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q3", "query": "为什么 Embedding 不能只用 DeepSeek？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q4", "query": "入库接口路径是什么？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q5", "query": "QuestionAnswerAdvisor 做什么？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q6", "query": "TokenTextSplitter 的作用？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q7", "query": "Week 8 非目标有哪些？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q8", "query": "如何配置独立 Embedding？", "expectSourceContains": "w08-rag-basics"},
+    {"id": "q9", "query": "Week 7 可观测模块端口？", "expectSourceContains": "w07-observability"},
+    {"id": "q10", "query": "TraceIdFilter 做什么？", "expectSourceContains": "w07-observability"},
+    {"id": "q11", "query": "工具失败时 HTTP 状态码约定？", "expectSourceContains": "w07-observability"},
+    {"id": "q12", "query": "SimpleCircuitBreaker 是什么？", "expectSourceContains": "w07-observability"},
+    {"id": "q13", "query": "Week 6 sessionId 有什么用？", "expectSourceContains": "w06-session-memory"},
+    {"id": "q14", "query": "MessageWindowChatMemory 窗口多大？", "expectSourceContains": "w06-session-memory"},
+    {"id": "q15", "query": "Week 6 默认端口？", "expectSourceContains": "w06-session-memory"},
+    {"id": "q16", "query": "Spring AI 与 LangChain4j 对照笔记？", "expectSourceContains": "w05-spring-ai-vs-langchain4j"},
+    {"id": "q17", "query": "AiServices 在哪一周？", "expectSourceContains": "w05-spring-ai-vs-langchain4j"},
+    {"id": "q18", "query": "伪 Agent 循环在哪一周？", "expectSourceContains": "w03-agent-paradigm"},
+    {"id": "q19", "query": "结构化输出契约在哪一周？", "expectSourceContains": "w02-structured-output"},
+    {"id": "q20", "query": "Hello LLM 配置文件叫什么？", "expectSourceContains": "w01-llm-basics"},
+    {"id": "q21", "query": "项目记忆文件路径？", "expectSourceContains": "PROJECT_MEMORY"},
+    {"id": "q22", "query": "Hybrid Search 与 Rerank 是哪一周主题？", "expectSourceContains": "AI-Agent转岗学习计划"},
+    {"id": "q23", "query": "force-fail 配置在可观测模块做什么？", "expectSourceContains": "w07-observability"},
+    {"id": "q24", "query": "HashEmbeddingModel 何时使用？", "expectSourceContains": "w08-rag-basics"}
+  ]
+}
